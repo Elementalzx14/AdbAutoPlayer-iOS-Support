@@ -1,6 +1,6 @@
 # Integrated iPhone support for AdbAutoPlayer
 
-**Full Windows installer:** [12.13.7 iOS Preview 4](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.7-ios.4).
+**Full Windows installer:** [12.13.7 iOS Preview 5](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.7-ios.5).
 Installs the complete app, its Python runtime and iOS USB/Wi-Fi support; no
 separate official app or patch is required. See the
 [full installer instructions](../../../scripts/windows/standalone/README.md).

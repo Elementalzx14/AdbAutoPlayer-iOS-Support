@@ -2,7 +2,7 @@
 
 Source base: upstream **12.13.7**. Test device: M1 iPad Air (`iPad13,16`),
 iPadOS 27.2, English portrait, 1640 × 2360 native pixels. These changes are
-packaged in the full Windows preview v12.13.7-ios.4. The installer passed a clean installation, bundled-runtime checks and app-startup verification.
+packaged in the full Windows preview v12.13.7-ios.5. The installer passed a clean installation, bundled-runtime checks and app-startup verification.
 This report distinguishes shared code support from completed live tests.
 
 ## Shared implementation
@@ -51,8 +51,8 @@ This report distinguishes shared code support from completed live tests.
 
 | Existing task | M1 iPad evidence / remaining work |
 | --- | --- |
-| AFK Stages | Previously verified entry through Battle Modes, Records, copy, battle, victory and progression; image regressions retained. Repeat full flow with the new video path before release. |
-| Season AFK Stages | Previously verified entry, Records/copy, battle, defeat/retry. Seasonal victory/progression still needs a live test. |
+| AFK Stages | Previously verified entry through Battle Modes, Records, copy, battle, victory and progression; image regressions retained. After clearing Phantimal Challenge, the centered Battle button was verified on a live M1 iPad through entry into the regular formation screen. |
+| Season AFK Stages | Previously verified entry, Records/copy, battle, defeat/retry. On the same regular-only screen, the seasonal task stopped before tapping. Seasonal victory/progression still needs a live test. |
 | Season Legend Trial | Original Lightbearer selection, challenge, formation copy, battle, victory, and advancement to the next floor's formation verified. Other factions were closed; their unavailable icons and tower labels have recognition coverage. |
 | Dura's Trials | Original navigation and already-cleared stop verified. No active entries were available. **No Sweep was pressed and no sweep tokens were used.** Active battle/progression remains unverified. |
 | Dream Realm | Original menu entry and daily-completion stop verified without starting a battle or purchasing attempts. The daily marker matched at about 95% and the original policy returned stop. Exhaustion, battle/skip, rewards and purchase-policy paths remain unverified live. |
