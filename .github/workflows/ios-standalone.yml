@@ -41,7 +41,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node scripts/set-version.cjs '12.13.7+ios.4'
+          node scripts/set-version.cjs '12.13.7+ios.5'
           node scripts/bundle-templates.cjs
       - name: Prepare the single bundled Python runtime
         run: |
@@ -75,11 +75,11 @@ jobs:
           if (Test-Path "$env:TEMP/AdbAutoPlayer_crash.log") { throw 'App startup produced a crash log' }
           Stop-Process -Id $app.Id
           New-Item -ItemType Directory full-installer -Force | Out-Null
-          $output = 'full-installer/AdbAutoPlayer-iOS-Support-12.13.7-ios.4-Windows-x64-Setup.exe'
+          $output = 'full-installer/AdbAutoPlayer-iOS-Support-12.13.7-ios.5-Windows-x64-Setup.exe'
           Copy-Item -LiteralPath $installers[0].FullName -Destination $output
           $hash = (Get-FileHash $output -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $([IO.Path]::GetFileName($output))" | Set-Content "$output.sha256" -Encoding utf8
-          @{version='12.13.7+ios.4'; source_commit=$env:GITHUB_SHA; sha256=$hash; full_installer=$true; clean_install_verified=$true} | ConvertTo-Json | Set-Content full-installer/build-info.json
+          @{version='12.13.7+ios.5'; source_commit=$env:GITHUB_SHA; sha256=$hash; full_installer=$true; clean_install_verified=$true} | ConvertTo-Json | Set-Content full-installer/build-info.json
           Copy-Item scripts/windows/standalone/README.md full-installer/INSTALL.md
       - uses: actions/upload-artifact@v4
         with:
@@ -91,6 +91,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v12.13.7-ios.4 full-installer/* --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title 'AdbAutoPlayer iOS Support - Full Windows Installer' --prerelease --notes-file scripts/windows/standalone/README.md
+          gh release create v12.13.7-ios.5 full-installer/* --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title 'AdbAutoPlayer iOS Support - Full Windows Installer' --prerelease --notes-file scripts/windows/standalone/README.md
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 

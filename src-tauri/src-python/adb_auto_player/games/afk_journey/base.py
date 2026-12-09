@@ -637,6 +637,7 @@ class AFKJourneyBase(
         match self.battle_state.mode:
             case Mode.AFK_STAGES | Mode.SEASON_AFK_STAGES:
                 return [
+                    *self.layout.single_afk_stage_templates,
                     "next.png",
                     "battle/victory_rewards.png",
                     "retry.png",
@@ -770,6 +771,15 @@ class AFKJourneyBase(
             timeout_message=self.BATTLE_TIMEOUT_ERROR_MESSAGE,
         )
 
+    def _enter_remaining_afk_stage(self, button: TemplateMatchResult) -> None:
+        if self.battle_state.mode == Mode.SEASON_AFK_STAGES:
+            raise AutoPlayerWarningError(
+                "Season AFK Stages are unavailable. Only regular AFK Stages remain."
+            )
+        self.tap(button)
+        self.sleep_navigation()
+        self._click_confirm_on_popup()
+
     def _is_battle_outcome_successful(
         self,
         attempt: int,
@@ -781,6 +791,11 @@ class AFKJourneyBase(
         match = self._wait_for_battle_over_template()
         result = None
         match match.template:
+            case "afk_stages/battle_large.png":
+                self._enter_remaining_afk_stage(match)
+                # Returning to the stage menu alone does not establish a victory.
+                return False
+
             case "duras_trials/no_next.png":
                 self.press_back_button()
                 result = True
@@ -799,6 +814,11 @@ class AFKJourneyBase(
                     "Network Error or Battle data differs between client and server"
                 )
                 self.capture_debug_screenshot("battle_result_network_error_confirm")
+                if self.battle_state.mode in (Mode.AFK_STAGES, Mode.SEASON_AFK_STAGES):
+                    # The dialog may have closed while capturing diagnostics.
+                    if button := self.layout.single_afk_stage_button(self):
+                        self._enter_remaining_afk_stage(button)
+                        return False
                 self.tap(match)
                 self.sleep_navigation()
 

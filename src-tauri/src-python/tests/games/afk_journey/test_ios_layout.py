@@ -250,3 +250,32 @@ def test_uniform_canvas_recognizes_existing_controls(game, screen, template):
     result = game.game_find_template_match(template, screenshot=canvas.render(native))
     assert result is not None
     canvas.native_point(result.x, result.y)
+
+
+def test_iphone_centered_regular_button_requires_afk_title(game):
+    import numpy as np
+    from adb_auto_player.device.ios.geometry import Canvas
+
+    frame = np.zeros((1920, 1080, 3), dtype=np.uint8)
+    for name, x, y in (
+        ("ios/stage.png", 92, 1012),
+        ("afk_stages/season_battle.png", 459, 1566),
+    ):
+        _, asset = game.layout.matcher._ios_visuals[name]
+        h, w = asset.shape[:2]
+        frame[y : y + h, x : x + w] = asset
+    canvas = Canvas(1320, 2868, 1080, 1920)
+    game.device.metadata = {"viewport": canvas.viewport}
+    normalized = canvas.render(cv2.resize(frame, (1320, 2868)))
+    result = game.game_find_template_match(
+        "afk_stages/battle_large.png", screenshot=normalized
+    )
+    assert result and abs(result.x - 540) <= 2
+    frame[1000:1100] = 0
+    normalized = canvas.render(cv2.resize(frame, (1320, 2868)))
+    assert (
+        game.game_find_template_match(
+            "afk_stages/battle_large.png", screenshot=normalized
+        )
+        is None
+    )

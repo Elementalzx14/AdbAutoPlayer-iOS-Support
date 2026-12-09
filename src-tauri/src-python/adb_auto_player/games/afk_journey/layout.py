@@ -13,6 +13,7 @@ class AndroidLayout:
     """Original Android navigation and battle controls."""
 
     formation_poll_seconds = 1.5
+    single_afk_stage_templates = ()
 
     def resolve_point(self, game, coordinates):
         return coordinates
@@ -67,6 +68,9 @@ class AndroidLayout:
     def at_battle_modes(self, game):
         return False
 
+    def single_afk_stage_button(self, game):
+        return None
+
     def finish_afk_entry(self, game):
         return False
 
@@ -81,6 +85,7 @@ class AppleLayout(AndroidLayout):
     """Apple navigation uses verified controls rather than Android fixed points."""
 
     formation_poll_seconds = 0.5
+    single_afk_stage_templates = ("afk_stages/battle_large.png",)
 
     def __init__(self, game):
         self.matcher = AppleTemplateMatcher(game)
@@ -213,10 +218,18 @@ class AppleLayout(AndroidLayout):
     def at_battle_modes(self, game):
         return game.game_find_template_match("battle_modes/afk_stage.png") is not None
 
-    def finish_afk_entry(self, game):
-        game.wait_for_template(
-            "afk_stages/season_battle.png", timeout=game.navigation_timeout
+    def single_afk_stage_button(self, game):
+        return game.game_find_template_match("afk_stages/battle_large.png")
+
+    def _regular_afk_button(self, game, timeout):
+        return game.wait_for_any_template(
+            ["afk_stages/season_battle.png", *self.single_afk_stage_templates],
+            timeout=timeout,
+            ensure_order=False,
         )
+
+    def finish_afk_entry(self, game):
+        self._regular_afk_button(game, game.navigation_timeout)
         return True
 
     def finish_legend_entry(self, game):
@@ -232,12 +245,13 @@ class AppleLayout(AndroidLayout):
         return True
 
     def select_afk_stage(self, game):
-        template = (
-            "ios/stage_season.png"
-            if game.battle_state.mode == Mode.SEASON_AFK_STAGES
-            else "afk_stages/season_battle.png"
-        )
-        game.tap(game.wait_for_template(template, timeout=game.min_timeout))
+        if game.battle_state.mode == Mode.SEASON_AFK_STAGES:
+            button = game.wait_for_template(
+                "ios/stage_season.png", timeout=game.min_timeout
+            )
+        else:
+            button = self._regular_afk_button(game, game.min_timeout)
+        game.tap(button)
         game.sleep_navigation()
         game._click_confirm_on_popup()
         return True

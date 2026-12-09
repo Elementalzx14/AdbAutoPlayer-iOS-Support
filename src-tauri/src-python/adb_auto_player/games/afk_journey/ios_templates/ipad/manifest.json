@@ -80,6 +80,24 @@
     ],
     "margin_fraction": 0.045
   },
+  "afk_stages/battle_large.png": {
+    "file": "stage_battle.png",
+    "reference_size": [
+      1080,
+      1554
+    ],
+    "threshold": 0.92,
+    "region": [
+      0.4,
+      0.78,
+      0.6,
+      0.86
+    ],
+    "margin_fraction": 0.045,
+    "requires": [
+      "ios/stage.png"
+    ]
+  },
   "ios/stage_season.png": {
     "file": "stage_season.png",
     "reference_size": [

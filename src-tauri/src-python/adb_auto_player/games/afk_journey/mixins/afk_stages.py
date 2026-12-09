@@ -76,6 +76,8 @@ class AFKStagesMixin(AFKJourneyBase):
             logging.info(f"{self.battle_state.section_header} cleared: {stages_pushed}")
             if self.battle_state.section_header:
                 SummaryGenerator.increment(self.battle_state.section_header, "Cleared")
+            if button := self.layout.single_afk_stage_button(self):
+                self._enter_remaining_afk_stage(button)
 
     def _select_afk_stage(self) -> None:
         """Selects an AFK stage template."""
@@ -135,7 +137,7 @@ class AFKStagesMixin(AFKJourneyBase):
             )
         ):
             raise AutoPlayerWarningError(
-                "Season AFK Stages not available are they already cleared? Exiting..."
+                "Season AFK Stages are unavailable. Only regular AFK Stages remain."
             )
         if self.battle_state.mode == Mode.AFK_STAGES and self.game_find_template_match(
             "afk_stages/talent_trials_large.png",

@@ -302,6 +302,8 @@ class Navigation(PopupMessageHandler, ABC):
 
     def navigate_to_afk_stages_screen(self) -> None:
         logging.info("Navigating to AFK stages screen.")
+        if self.layout.single_afk_stage_button(self):
+            return
         self.navigate_to_battle_modes_screen()
 
         self._tap_till_template_disappears(

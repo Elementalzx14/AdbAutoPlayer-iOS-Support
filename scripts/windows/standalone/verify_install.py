@@ -21,7 +21,10 @@ assert (app / "adb-auto-player.exe").is_file()
 assert (app / "binaries/adb.exe").is_file()
 assert (app / "games/afk_journey/templates/battle/battle.png").is_file()
 profile = app / "Lib/site-packages/adb_auto_player/games/afk_journey/ios_templates/ipad/manifest.json"
-assert profile.is_file()
+for manifest in (profile, profile.parent.parent / "manifest.json"):
+    spec = json.loads(manifest.read_text())["afk_stages/battle_large.png"]
+    assert "ios/stage.png" in spec["requires"]
+    assert (manifest.parent / spec["file"]).is_file()
 assert not (app / "ios-support-install.json").exists(), "No overlay marker should be needed"
 assert not (app / "ios-runtime").exists(), "Use one bundled runtime"
 assert "allow_wifi" in AdbSettings.model_fields["ios"].annotation.model_fields

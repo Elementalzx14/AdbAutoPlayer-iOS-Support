@@ -8,7 +8,10 @@ The Windows workflow builds from source, installs into a clean temporary
 directory, and checks the installed runtime and app startup before upload.
 build-info.json records the source commit and installer checksum.
 
-The app is named **AdbAutoPlayer iOS Support**, version **12.13.7+ios.4**.
+The app is named **AdbAutoPlayer iOS Support**, version **12.13.7+ios.5**.
+Regular AFK Stages can open the centered Battle button after Phantimal Challenge
+is cleared. This was verified on an M1 iPad up to the formation screen.
+
 Its default installation directory differs from the official app. It retains
 the existing profile/settings namespace; close other AdbAutoPlayer instances
 before running it. Local profiles, pairing records, captures and logs are

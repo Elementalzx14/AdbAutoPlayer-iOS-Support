@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 import pytest
 from adb_auto_player.device.ios.geometry import Canvas
+from adb_auto_player.exceptions import AutoPlayerWarningError
 from adb_auto_player.file_loader import SettingsLoader
 from adb_auto_player.games.afk_journey import ios_layout
 from adb_auto_player.games.afk_journey.base import AFKJourneyBase
@@ -25,6 +26,7 @@ POSITIONS = {
         ("stage_season.png", 126, 1423),
         ("back.png", 49, 1580),
     ],
+    "regular-only": [("stage_title.png", 84, 876), ("stage_battle.png", 475, 1423)],
     "formation-ready": [("records.png", 193, 1558), ("battle.png", 813, 1574)],
     "records": [("copy.png", 551, 1430), ("formation_next.png", 878, 976)],
     "formation": [("confirm.png", 761, 1310)],
@@ -72,6 +74,7 @@ CASES = [
     ("battle-modes", "ios/battle_modes_back.png"),
     ("stage-panel", "afk_stages/season_battle.png"),
     ("stage-panel", "ios/stage_season.png"),
+    ("regular-only", "afk_stages/battle_large.png"),
     ("stage-panel", "ios/back.png"),
     ("formation-ready", "battle/records.png"),
     ("formation-ready", "battle/battle.png"),
@@ -257,3 +260,58 @@ def test_tablet_hero_exclusion_searches_portrait_row_but_not_battle_board(game):
         )
         is None
     )
+
+
+def test_single_regular_stage_entry_and_season_stop(game):
+    from adb_auto_player.games.afk_journey.mixins.afk_stages import AFKStagesMixin
+
+    game.get_screenshot = MagicMock(return_value=make_frame("regular-only"))
+    game.tap = MagicMock()
+    game.sleep_navigation = MagicMock()
+    game._click_confirm_on_popup = MagicMock()
+    game.navigate_to_battle_modes_screen = MagicMock()
+    game.navigate_to_afk_stages_screen()
+    game.navigate_to_battle_modes_screen.assert_not_called()
+    assert game.layout.finish_afk_entry(game)
+    game.battle_state.mode = Mode.SEASON_AFK_STAGES
+    with pytest.raises(AutoPlayerWarningError, match="Only regular"):
+        AFKStagesMixin.check_stages_are_available(game)
+    game.tap.assert_not_called()
+    game.battle_state.mode = Mode.AFK_STAGES
+    AFKStagesMixin.check_stages_are_available(game)
+    AFKStagesMixin._select_afk_stage(game)
+    game.tap.assert_called_once()
+    target = game.tap.call_args.args[0]
+    assert (target.x, target.y) == (538, 1449)
+
+
+def test_single_regular_button_requires_both_panel_title_and_center_label(game):
+    frame = make_frame("regular-only")
+    frame[850:950] = 0
+    assert (
+        game.game_find_template_match("afk_stages/battle_large.png", screenshot=frame)
+        is None
+    )
+    frame = make_frame("stage-panel")
+    frame[876:928, 84:325] = cv2.imread(str(ASSETS / "stage_title.png"))
+    assert (
+        game.game_find_template_match("afk_stages/battle_large.png", screenshot=frame)
+        is None
+    )
+
+
+@pytest.mark.parametrize("mode", [Mode.AFK_STAGES, Mode.SEASON_AFK_STAGES])
+def test_return_to_regular_only_menu_during_battle(game, mode):
+    game.battle_state.mode = mode
+    game.get_screenshot = MagicMock(return_value=make_frame("regular-only"))
+    game.tap = MagicMock()
+    game.sleep_navigation = MagicMock()
+    game._click_confirm_on_popup = MagicMock()
+    if mode == Mode.SEASON_AFK_STAGES:
+        with pytest.raises(AutoPlayerWarningError, match="Only regular"):
+            game._is_battle_outcome_successful(1)
+        game.tap.assert_not_called()
+    else:
+        assert game._is_battle_outcome_successful(1) is False
+        game.tap.assert_called_once()
+        assert game.tap.call_args.args[0].template == "afk_stages/battle_large.png"
