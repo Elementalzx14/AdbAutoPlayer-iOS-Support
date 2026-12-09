@@ -1,6 +1,6 @@
 # AdbAutoPlayer iOS Support
 
-**[Download the full Windows installer — 12.13.7 iOS Preview 4](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.7-ios.4).**
+**[Download the full Windows installer — 12.13.7 iOS Preview 5](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.7-ios.5).**
 
 This is a complete installer: the app, Python 3.13 runtime, iOS dependencies,
 normal game assets, and USB/Wi-Fi support are included. No official app,
