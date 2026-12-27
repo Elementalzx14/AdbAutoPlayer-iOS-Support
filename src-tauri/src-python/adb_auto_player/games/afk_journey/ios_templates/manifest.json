@@ -116,7 +116,13 @@
       0.6592592592592592,
       0.7994791666666666
     ],
-    "margin_fraction": 0.06018518518518518
+    "margin_fraction": 0.06018518518518518,
+    "search_region": [
+      0.47,
+      0.74,
+      0.7,
+      0.9
+    ]
   },
   "battle/formation_next.png": {
     "file": "formation_next.png",

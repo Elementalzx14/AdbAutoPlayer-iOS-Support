@@ -8,8 +8,9 @@ The Windows workflow builds from source, installs into a clean temporary
 directory, and checks the installed runtime and app startup before upload.
 build-info.json records the source commit and installer checksum.
 
-The app is named **AdbAutoPlayer iOS Support**, version **12.13.7+ios.5**.
-Regular AFK Stages can open the centered Battle button after Phantimal Challenge
+The app is named **AdbAutoPlayer iOS Support**, version **12.13.11+ios.6**.
+This preview supports the new Position and Equipment tabs in Records for both
+regular and seasonal AFK Stages. Regular AFK Stages can open the centered Battle button after Phantimal Challenge
 is cleared. This was verified on an M1 iPad up to the formation screen.
 
 Its default installation directory differs from the official app. It retains

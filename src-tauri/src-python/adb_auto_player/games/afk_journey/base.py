@@ -7,6 +7,7 @@ from functools import cached_property
 from time import monotonic, sleep
 from typing import Any
 
+import numpy as np
 from adb_auto_player.decorators import register_cache, register_command, register_game
 from adb_auto_player.exceptions import (
     AutoPlayerWarningError,
@@ -35,6 +36,9 @@ from .mixins.guild_member_scan import GuildMemberScanMixin
 from .mixins.hero_scanner import HeroScannerMixin
 from .navigation import Navigation, Overview
 from .settings import Settings
+
+_BATTLE_START_TAP_COUNT = 3
+_BATTLE_START_MIN_TAP_DELAY = 2.0
 
 
 @register_game(
@@ -582,11 +586,18 @@ class AFKJourneyBase(
             # Tap immediately to avoid skipping due to visual glitches
             battle_point = self.layout.battle_point(result)
             self.tap(battle_point)
+            # The battle loading screen can keep the start button's template
+            # visible for a long time. Spread the retap attempts over the
+            # template timeout so raising that setting gives it more time.
             self._tap_coordinates_till_template_disappears(
                 coordinates=battle_point,
                 template=result.template,
                 crop_regions=CropRegions(top=0.5),
-                delay=2.0,
+                delay=max(
+                    _BATTLE_START_MIN_TAP_DELAY,
+                    self.template_timeout / _BATTLE_START_TAP_COUNT,
+                ),
+                max_tap_count=_BATTLE_START_TAP_COUNT,
             )
         except GameActionFailedError:
             logging.warning("Failed to start Battle, are no Heroes selected?")
@@ -724,6 +735,28 @@ class AFKJourneyBase(
 
         return False
 
+    def _tap_live_battle_skip(self, screenshot: np.ndarray) -> bool:
+        """Tap the in-battle Skip button if the current mode has one and it shows.
+
+        Union Campaign offers Skip during combat after the first fight.
+
+        Args:
+            screenshot: Current screenshot to search.
+
+        Returns:
+            True if Skip was found and tapped.
+        """
+        if self.battle_state.mode != Mode.UNION_CAMPAIGN:
+            return False
+        match = self.find_any_template(
+            templates=["battle/skip.png", "battle/skip_orange.png"],
+            screenshot=screenshot,
+        )
+        if match is None:
+            return False
+        self.tap(match, log_message="Battle skip button found, tapping")
+        return True
+
     def _wait_for_battle_over_template(
         self,
         freeze_check_timeout: float = timedelta(seconds=60).total_seconds(),
@@ -742,6 +775,12 @@ class AFKJourneyBase(
                 )
                 if match is not None:
                     return match
+
+                if self._tap_live_battle_skip(screenshot):
+                    prev_crop = None
+                    no_change_detected_since = None
+                    sleep(1)
+                    continue
 
                 curr_crop: CropResult = self.layout.crop_reference(
                     self, screenshot, roi_crop

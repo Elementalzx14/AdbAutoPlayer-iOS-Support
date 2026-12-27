@@ -139,3 +139,8 @@ class HeroesEnum(StrEnum):
     Estrilda = auto()
     Marene = auto()
     Baden = auto()
+    Thane = auto()
+    Aneva = auto()
+    Sherlock_Holmes = auto()
+    Tephesia = auto()
+    Grezhul = auto()

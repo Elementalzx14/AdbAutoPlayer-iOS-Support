@@ -28,6 +28,7 @@ POSITIONS = {
     ],
     "regular-only": [("stage_title.png", 84, 876), ("stage_battle.png", 475, 1423)],
     "formation-ready": [("records.png", 193, 1558), ("battle.png", 813, 1574)],
+    "equipment-records": [("copy.png", 553, 1489), ("formation_next.png", 881, 979)],
     "records": [("copy.png", 551, 1430), ("formation_next.png", 878, 976)],
     "formation": [("confirm.png", 761, 1310)],
     "result": [
@@ -79,6 +80,7 @@ CASES = [
     ("formation-ready", "battle/records.png"),
     ("formation-ready", "battle/battle.png"),
     ("records", "battle/copy.png"),
+    ("equipment-records", "battle/copy.png"),
     ("records", "battle/formation_next.png"),
     ("formation", "navigation/confirm.png"),
     ("result", "next.png"),
