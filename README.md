@@ -1,6 +1,6 @@
 # AdbAutoPlayer iOS Support
 
-**[Download the full Windows installer — 12.13.7 iOS Preview 5](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.7-ios.5).**
+**[Download the full Windows installer — 12.13.11 iOS Preview 6](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/releases/tag/v12.13.11-ios.6).**
 
 This is a complete installer: the app, Python 3.13 runtime, iOS dependencies,
 normal game assets, and USB/Wi-Fi support are included. No official app,
@@ -20,7 +20,7 @@ Afterward stop automation, unplug USB, and keep both devices on the same network
 See the [full installer instructions](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/blob/ios-all-modes/scripts/windows/standalone/README.md)
 and [mode validation report](https://github.com/Elementalzx14/AdbAutoPlayer-iOS-Support/blob/ios-all-modes/docs/src/user-guide/ios-mode-validation.md).
 
-This is an experimental Windows x64 fork based on upstream 12.13.7, not an
+This is an experimental Windows x64 fork based on upstream 12.13.11, not an
 official upstream release. M1 iPad USB/Wi-Fi capture and input were tested.
 Some game modes remain unverified; packaging does not make every mode tested.
 Fishing and Matching Cards remain unverified.

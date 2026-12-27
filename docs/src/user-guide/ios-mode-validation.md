@@ -1,9 +1,16 @@
 # Apple mode validation — work in progress
 
-Source base: upstream **12.13.7**. Test device: M1 iPad Air (`iPad13,16`),
+Source base: upstream **12.13.11**. Test device: M1 iPad Air (`iPad13,16`),
 iPadOS 27.2, English portrait, 1640 × 2360 native pixels. These changes are
-packaged in the full Windows preview v12.13.7-ios.5. The installer passed a clean installation, bundled-runtime checks and app-startup verification.
+packaged in the full Windows preview v12.13.11-ios.6. The installer passed a clean installation, bundled-runtime checks and app-startup verification.
 This report distinguishes shared code support from completed live tests.
+
+## Preview 6 formation checks
+
+On the M1 iPad over Wi-Fi, regular AFK Stages copied record 1 and Season AFK
+Stages advanced to record 2 and copied it. Both checks stopped before combat.
+The Copy search includes the row below Position and Equipment and retains the
+previous placement. The updated iPhone region has only been tested offline.
 
 ## Shared implementation
 
